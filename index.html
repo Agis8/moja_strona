@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gdzie Polacy najczęściej wyjeżdżają na wakacje?</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gdzie Polacy najczęściej wyjeżdżają na wakacje?</h1>
+      <p>Podsumowanie projektu z modelowania stochastycznego (dane Eurostat 2024 vs 2025)</p>
+    </header>
+
+    <div class="map-box">
+      <svg viewBox="0 0 1000 880" class="europe-map" aria-label="Mapa lotów z Polski do Top 3 krajów">
+        <!-- Twoja mapa Europy z folderu css -->
+        <image href="css/Europa.png" width="1000" height="880" preserveAspectRatio="xMidYMid meet" />
+
+        <!-- Jedna ciągła niewidoczna ścieżka dla samolotu: PL -> UK -> IT -> ES -->
+        <path id="flightPath" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="8 8"
+              d="M 595 545 Q 500 455 415 510 Q 470 610 535 695 Q 430 735 335 685" />
+
+        <!-- Polska (Start) -->
+        <circle cx="595" cy="545" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+
+        <!-- #1 Wielka Brytania -->
+        <g class="stop stop-1">
+          <circle cx="415" cy="510" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+          <rect x="310" y="425" width="210" height="58" rx="8" fill="#0f172a"/>
+          <text x="415" y="445" text-anchor="middle" class="city">1. United Kingdom</text>
+          <text x="415" y="462" text-anchor="middle" class="passengers">2024: 7 811 372</text>
+          <text x="415" y="476" text-anchor="middle" class="passengers-25">2025: 8 193 911</text>
+        </g>
+
+        <!-- #2 Włochy -->
+        <g class="stop stop-2">
+          <circle cx="535" cy="695" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+          <rect x="430" y="720" width="210" height="58" rx="8" fill="#0f172a"/>
+          <text x="535" y="740" text-anchor="middle" class="city">2. Italy</text>
+          <text x="535" y="757" text-anchor="middle" class="passengers">2024: 5 118 707</text>
+          <text x="535" y="771" text-anchor="middle" class="passengers-25">2025: 6 794 442</text>
+        </g>
+
+        <!-- #3 Hiszpania -->
+        <g class="stop stop-3">
+          <circle cx="335" cy="685" r="9" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+          <rect x="195" y="605" width="210" height="58" rx="8" fill="#0f172a"/>
+          <text x="300" y="625" text-anchor="middle" class="city">3. Spain</text>
+          <text x="300" y="642" text-anchor="middle" class="passengers">2024: 5 092 608</text>
+          <text x="300" y="656" text-anchor="middle" class="passengers-25">2025: 5 919 012</text>
+        </g>
+
+        <!-- Animowany samolot (wbudowana animacja SVG - działa w 100% przeglądarek) -->
+        <g>
+          <text font-size="34" text-anchor="middle" dominant-baseline="central">✈️</text>
+          <animateMotion dur="9s" fill="freeze" rotate="auto">
+            <mpath href="#flightPath" />
+          </animateMotion>
+        </g>
+      </svg>
+    </div>
+
+    <section class="cards">
+      <div class="card card-1">
+        <span class="badge">TOP 1</span>
+        <h2>United Kingdom</h2>
+        <p class="big">7 811 372</p>
+        <p class="sub">pasażerów w 2024 r. (2025: 8 193 911)</p>
+      </div>
+      <div class="card card-2">
+        <span class="badge">TOP 2</span>
+        <h2>Italy</h2>
+        <p class="big">5 118 707</p>
+        <p class="sub">pasażerów w 2024 r. (2025: 6 794 442)</p>
+      </div>
+      <div class="card card-3">
+        <span class="badge">TOP 3</span>
+        <h2>Spain</h2>
+        <p class="big">5 092 608</p>
+        <p class="sub">pasażerów w 2024 r. (2025: 5 919 012)</p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button onclick="location.reload()">↻ Odtwórz animację ponownie</button>
+    </div>
+  </div>
+</body>
+</html>

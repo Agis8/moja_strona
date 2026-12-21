@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+.map-box {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1.8rem;
+}
+
+.europe-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.route {
+  fill: none;
+  stroke: #1e293b;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 8;
+}
+
+.city {
+  fill: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.passengers {
+  fill: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.passengers-25 {
+  fill: #94a3b8;
+  font-size: 12px;
+}
+
+/* Początkowo etykiety przystanków są ukryte i pojawiają się po przylocie samolotu */
+.stop {
+  opacity: 0;
+  animation: showStop 0.6s ease forwards;
+}
+.stop-1 { animation-delay: 2.2s; }
+.stop-2 { animation-delay: 5.2s; }
+.stop-3 { animation-delay: 8.2s; }
+
+@keyframes showStop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Karty podsumowania Top 3 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 1.2rem;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardIn 0.6s ease forwards;
+}
+
+.card-1 { border-top: 4px solid #22c55e; animation-delay: 2.3s; }
+.card-2 { border-top: 4px solid #f59e0b; animation-delay: 5.3s; }
+.card-3 { border-top: 4px solid #ec4899; animation-delay: 8.3s; }
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.big {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0.3rem 0;
+  color: #0f172a;
+}
+
+.sub {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+button {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
