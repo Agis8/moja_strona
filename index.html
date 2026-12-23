@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gdzie Polacy najczęściej wyjeżdżają na wakacje?</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="container">
@@ -13,56 +13,105 @@
       <p>Podsumowanie projektu z modelowania stochastycznego (dane Eurostat 2024 vs 2025)</p>
     </header>
 
+    <!-- Przełącznik trybu: Ogółem vs Czartery -->
+    <div class="mode-switch">
+      <button id="btnTotal" class="mode-btn active" type="button">✈️ Loty ogółem (Top 3)</button>
+      <button id="btnCharter" class="mode-btn" type="button">🏖️ Loty czarterowe / wakacyjne (2025)</button>
+    </div>
+
     <div class="map-box">
       <svg viewBox="0 0 1000 880" class="europe-map" aria-label="Mapa lotów z Polski do Top 3 krajów">
         <!-- Twoja mapa Europy z folderu css -->
-       <image href="Europa.png" width="1000" height="880" preserveAspectRatio="xMidYMid meet" />
+        <image href="css/Europa.png" width="1000" height="880" preserveAspectRatio="xMidYMid meet" />
 
-        <!-- Jedna ciągła niewidoczna ścieżka dla samolotu: PL -> UK -> IT -> ES -->
-        <path id="flightPath" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="8 8"
-              d="M 595 545 Q 500 455 415 510 Q 470 610 535 695 Q 430 735 335 685" />
+        <!-- ==================== TRYB 1: LOTY OGÓŁEM ==================== -->
+        <g id="layerTotal">
+          <path id="flightPathTotal" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="8 8"
+                d="M 595 545 Q 500 455 415 510 Q 470 610 535 695 Q 430 735 335 685" />
 
-        <!-- Polska (Start) -->
-        <circle cx="595" cy="545" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+          <!-- Polska (Start) -->
+          <circle cx="595" cy="545" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
 
-        <!-- #1 Wielka Brytania -->
-        <g class="stop stop-1">
-          <circle cx="415" cy="510" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
-          <rect x="310" y="425" width="210" height="58" rx="8" fill="#0f172a"/>
-          <text x="415" y="445" text-anchor="middle" class="city">1. United Kingdom</text>
-          <text x="415" y="462" text-anchor="middle" class="passengers">2024: 7 811 372</text>
-          <text x="415" y="476" text-anchor="middle" class="passengers-25">2025: 8 193 911</text>
+          <!-- #1 Wielka Brytania -->
+          <g class="stop stop-1">
+            <circle cx="415" cy="510" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+            <rect x="310" y="425" width="210" height="58" rx="8" fill="#0f172a"/>
+            <text x="415" y="445" text-anchor="middle" class="city">1. United Kingdom</text>
+            <text x="415" y="462" text-anchor="middle" class="passengers">2024: 7 811 372</text>
+            <text x="415" y="476" text-anchor="middle" class="passengers-25">2025: 8 193 911</text>
+          </g>
+
+          <!-- #2 Włochy -->
+          <g class="stop stop-2">
+            <circle cx="535" cy="695" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+            <rect x="430" y="720" width="210" height="58" rx="8" fill="#0f172a"/>
+            <text x="535" y="740" text-anchor="middle" class="city">2. Italy</text>
+            <text x="535" y="757" text-anchor="middle" class="passengers">2024: 5 118 707</text>
+            <text x="535" y="771" text-anchor="middle" class="passengers-25">2025: 6 794 442</text>
+          </g>
+
+          <!-- #3 Hiszpania -->
+          <g class="stop stop-3">
+            <circle cx="335" cy="685" r="9" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+            <rect x="195" y="605" width="210" height="58" rx="8" fill="#0f172a"/>
+            <text x="300" y="625" text-anchor="middle" class="city">3. Spain</text>
+            <text x="300" y="642" text-anchor="middle" class="passengers">2024: 5 092 608</text>
+            <text x="300" y="656" text-anchor="middle" class="passengers-25">2025: 5 919 012</text>
+          </g>
+
+          <g id="planeTotal">
+            <text font-size="34" text-anchor="middle" dominant-baseline="central">✈️</text>
+            <animateMotion dur="9s" begin="indefinite" fill="freeze" rotate="auto">
+              <mpath href="#flightPathTotal" />
+            </animateMotion>
+          </g>
         </g>
 
-        <!-- #2 Włochy -->
-        <g class="stop stop-2">
-          <circle cx="535" cy="695" r="9" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
-          <rect x="430" y="720" width="210" height="58" rx="8" fill="#0f172a"/>
-          <text x="535" y="740" text-anchor="middle" class="city">2. Italy</text>
-          <text x="535" y="757" text-anchor="middle" class="passengers">2024: 5 118 707</text>
-          <text x="535" y="771" text-anchor="middle" class="passengers-25">2025: 6 794 442</text>
-        </g>
+        <!-- ==================== TRYB 2: LOTY CZARTEROWE ==================== -->
+        <g id="layerCharter" style="display: none;">
+          <!-- Ścieżka: PL -> Turcja -> Egipt (krawędź + strzałka w dół) -> Grecja -->
+          <path id="flightPathCharter" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="8 8"
+                d="M 595 545 Q 690 610 740 720 Q 755 785 735 835 Q 680 800 650 745" />
 
-        <!-- #3 Hiszpania -->
-        <g class="stop stop-3">
-          <circle cx="335" cy="685" r="9" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
-          <rect x="195" y="605" width="210" height="58" rx="8" fill="#0f172a"/>
-          <text x="300" y="625" text-anchor="middle" class="city">3. Spain</text>
-          <text x="300" y="642" text-anchor="middle" class="passengers">2024: 5 092 608</text>
-          <text x="300" y="656" text-anchor="middle" class="passengers-25">2025: 5 919 012</text>
-        </g>
+          <!-- Polska (Start) -->
+          <circle cx="595" cy="545" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
 
-        <!-- Animowany samolot (wbudowana animacja SVG - działa w 100% przeglądarek) -->
-        <g>
-          <text font-size="34" text-anchor="middle" dominant-baseline="central">✈️</text>
-          <animateMotion dur="9s" fill="freeze" rotate="auto">
-            <mpath href="#flightPath" />
-          </animateMotion>
+          <!-- #1 Turcja -->
+          <g class="stop stop-1">
+            <circle cx="740" cy="720" r="9" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+            <rect x="655" y="640" width="210" height="54" rx="8" fill="#0f172a"/>
+            <text x="760" y="661" text-anchor="middle" class="city">1. Türkiye</text>
+            <text x="760" y="680" text-anchor="middle" class="passengers">Czarter 2025: 1 905 021</text>
+          </g>
+
+          <!-- #2 Egipt (strzałka w dół poza mapę) -->
+          <g class="stop stop-2">
+            <polygon points="735,848 725,830 745,830" fill="#ea580c" />
+            <rect x="752" y="795" width="225" height="56" rx="8" fill="#0f172a"/>
+            <text x="864" y="816" text-anchor="middle" class="city">2. Egypt ↓ (dalej na płd.)</text>
+            <text x="864" y="835" text-anchor="middle" class="passengers">Czarter 2025: 1 665 484</text>
+          </g>
+
+          <!-- #3 Grecja -->
+          <g class="stop stop-3">
+            <circle cx="650" cy="745" r="9" fill="#0ea5e9" stroke="#ffffff" stroke-width="2"/>
+            <rect x="425" y="730" width="205" height="54" rx="8" fill="#0f172a"/>
+            <text x="527" y="751" text-anchor="middle" class="city">3. Greece</text>
+            <text x="527" y="770" text-anchor="middle" class="passengers">Czarter 2025: 1 186 847</text>
+          </g>
+
+          <g id="planeCharter">
+            <text font-size="34" text-anchor="middle" dominant-baseline="central">✈️</text>
+            <animateMotion dur="9s" fill="freeze" rotate="auto">
+              <mpath href="#flightPathCharter" />
+            </animateMotion>
+          </g>
         </g>
       </svg>
     </div>
 
-    <section class="cards">
+    <!-- Karty: Loty ogółem -->
+    <section id="cardsTotal" class="cards">
       <div class="card card-1">
         <span class="badge">TOP 1</span>
         <h2>United Kingdom</h2>
@@ -83,9 +132,98 @@
       </div>
     </section>
 
+    <!-- Karty: Loty czarterowe -->
+    <section id="cardsCharter" class="cards" style="display: none;">
+      <div class="card card-1">
+        <span class="badge">TOP 1 CZARTER</span>
+        <h2>Türkiye</h2>
+        <p class="big">1 905 021</p>
+        <p class="sub">pasażerów czarterowych w 2025 r.</p>
+      </div>
+      <div class="card card-2">
+        <span class="badge">TOP 2 CZARTER</span>
+        <h2>Egypt</h2>
+        <p class="big">1 665 484</p>
+        <p class="sub">pasażerów czarterowych w 2025 r.</p>
+      </div>
+      <div class="card card-3">
+        <span class="badge">TOP 3 CZARTER</span>
+        <h2>Greece</h2>
+        <p class="big">1 186 847</p>
+        <p class="sub">pasażerów czarterowych w 2025 r.</p>
+      </div>
+    </section>
+
     <div class="actions">
       <button onclick="location.reload()">↻ Odtwórz animację ponownie</button>
     </div>
   </div>
+
+  <script>
+    const btnTotal = document.getElementById("btnTotal");
+    const btnCharter = document.getElementById("btnCharter");
+    const layerTotal = document.getElementById("layerTotal");
+    const layerCharter = document.getElementById("layerCharter");
+    const cardsTotal = document.getElementById("cardsTotal");
+    const cardsCharter = document.getElementById("cardsCharter");
+
+    function restartLayerAnimation(layer) {
+      // 1. Restart animacji samolotu (<animateMotion>)
+      const anim = layer.querySelector("animateMotion");
+      if (anim && typeof anim.beginElement === "function") {
+        anim.beginElement();
+      }
+      // 2. Restart animacji pojawiania się dymków (.stop)
+      const stops = layer.querySelectorAll(".stop");
+      stops.forEach(el => {
+        el.style.animation = "none";
+        el.offsetHeight; // wymusza przeliczenie w przeglądarce
+        el.style.animation = "";
+      });
+    }
+
+    function restartCardsAnimation(cardsContainer) {
+      const cards = cardsContainer.querySelectorAll(".card");
+      cards.forEach(card => {
+        card.style.animation = "none";
+        card.offsetHeight;
+        card.style.animation = "";
+      });
+    }
+
+    function showMode(mode) {
+      if (mode === "czartery") {
+        btnCharter.classList.add("active");
+        btnTotal.classList.remove("active");
+        layerTotal.style.display = "none";
+        layerCharter.style.display = "inline";
+        cardsTotal.style.display = "none";
+        cardsCharter.style.display = "grid";
+        window.location.hash = "czartery";
+        restartLayerAnimation(layerCharter);
+        restartCardsAnimation(cardsCharter);
+      } else {
+        btnTotal.classList.add("active");
+        btnCharter.classList.remove("active");
+        layerTotal.style.display = "inline";
+        layerCharter.style.display = "none";
+        cardsTotal.style.display = "grid";
+        cardsCharter.style.display = "none";
+        window.location.hash = "ogolem";
+        restartLayerAnimation(layerTotal);
+        restartCardsAnimation(cardsTotal);
+      }
+    }
+
+    btnTotal.addEventListener("click", () => showMode("ogolem"));
+    btnCharter.addEventListener("click", () => showMode("czartery"));
+
+    // Start właściwego trybu po załadowaniu strony
+    if (window.location.hash === "#czartery") {
+      showMode("czartery");
+    } else {
+      showMode("ogolem");
+    }
+  </script>
 </body>
 </html>
